@@ -1,0 +1,11 @@
+{
+  "name": "Algorithm Viz: Divide & Conquer",
+  "description": "An interactive, animated visualization platform for exploring Divide and Conquer algorithms including Merge Sort, Quick Sort, and Binary Search.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "Animated Step-by-Step Execution",
+    "Recursion Tree Visualization",
+    "Subproblem Size Tracking",
+    "Complexity Analysis"
+  ]
+}
