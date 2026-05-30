@@ -3,11 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -89,29 +84,29 @@ export default function App() {
   const currentStep = steps[currentStepIdx] || null;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] font-sans selection:bg-[#6366F1] selection:text-white">
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-[#0a0a0f] to-black">
       {/* HEADER / NAVIGATION */}
-      <header className="border-b border-[#0F172A]/10 bg-white/50 backdrop-blur-md sticky top-0 z-30 px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#6366F1] flex items-center justify-center text-white rounded-lg shadow-lg shadow-indigo-500/20">
-            <GitFork size={24} />
+      <header className="border-b border-white/10 bg-white/5 backdrop-blur-xl sticky top-0 z-30 px-8 py-5 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center text-white rounded-xl shadow-lg shadow-cyan-500/25">
+            <GitFork size={26} />
           </div>
           <div>
-            <h1 className="text-xl font-black tracking-tight uppercase text-[#0F172A]">Algorithm Viz</h1>
-            <p className="text-[10px] font-mono opacity-50 uppercase tracking-widest">Divide & Conquer v1.1</p>
+            <h1 className="text-2xl font-black tracking-tight uppercase text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">Algorithm Viz</h1>
+            <p className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest font-bold">Divide & Conquer v1.1</p>
           </div>
         </div>
 
-        <nav className="flex items-center gap-1 bg-[#F1F5F9] p-1 border border-[#0F172A]/5 rounded-xl">
+        <nav className="flex items-center gap-2 bg-white/5 p-1.5 border border-white/10 rounded-2xl backdrop-blur-md shadow-inner">
           {(['merge-sort', 'quick-sort', 'binary-search'] as AlgorithmType[]).map((type) => (
             <button
               key={type}
               onClick={() => setAlgorithm(type)}
               className={cn(
-                "px-4 py-1.5 text-xs font-bold font-mono transition-all uppercase rounded-lg",
+                "px-5 py-2 text-xs font-bold font-mono transition-all uppercase rounded-xl",
                 algorithm === type 
-                  ? "bg-[#6366F1] text-white shadow-md" 
-                  : "hover:bg-[#0F172A]/5 opacity-60 hover:opacity-100"
+                  ? "bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow-lg shadow-cyan-500/20" 
+                  : "text-slate-400 hover:text-white hover:bg-white/5"
               )}
             >
               {type.replace('-', ' ')}
@@ -122,30 +117,30 @@ export default function App() {
         <div className="flex items-center gap-4">
           <button 
             onClick={() => setShowConfig(!showConfig)}
-            className="flex items-center gap-2 px-4 py-2 bg-white border border-[#0F172A]/10 text-[11px] font-bold font-mono hover:bg-[#F1F5F9] transition-all rounded-lg shadow-sm"
+            className="flex items-center gap-2 px-5 py-2.5 bg-white/5 border border-white/10 text-xs font-bold font-mono text-white hover:bg-white/10 hover:border-white/20 transition-all rounded-xl shadow-[0_0_15px_rgba(255,255,255,0.05)]"
           >
-            <Settings2 size={14} />
+            <Settings2 size={16} />
             CONFIG
           </button>
         </div>
       </header>
 
-      <main className="grid grid-cols-1 lg:grid-cols-[1fr_320px] h-[calc(100vh-80px)] overflow-hidden">
+      <main className="grid grid-cols-1 lg:grid-cols-[1fr_360px] h-[calc(100vh-88px)] overflow-hidden">
         {/* VIEWPORT */}
-        <div className="relative overflow-y-auto border-r border-[#0F172A]/10 p-8 flex flex-col gap-12 bg-white/30">
+        <div className="relative overflow-y-auto border-r border-white/10 p-8 flex flex-col gap-12 bg-transparent">
           {/* ARRAY VIEW */}
           <section>
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase opacity-60">
-                <BarChart3 size={14} className="text-[#6366F1]" />
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
+                <BarChart3 size={16} className="text-cyan-400" />
                 Visual Sequence
               </h2>
-              <div className="text-[10px] font-mono opacity-40">
+              <div className="px-3 py-1 bg-white/5 rounded-md border border-white/10 text-[10px] font-mono font-bold text-cyan-300 shadow-inner">
                 LENGTH: {currentStepIdx === 0 ? array.length : (currentStep?.array.length || 0)}
               </div>
             </div>
 
-            <div className="flex flex-wrap justify-center items-end gap-2 min-h-[160px] pb-4">
+            <div className="flex flex-wrap justify-center items-end gap-3 min-h-[200px] pb-4">
               <AnimatePresence mode="popLayout">
                 {currentStep?.array.map((val, idx) => {
                   const isHighlighted = currentStep?.highlights.includes(idx);
@@ -159,16 +154,11 @@ export default function App() {
                     <motion.div
                       key={`${idx}-${val}`}
                       layout
-                      initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                      initial={{ opacity: 0, scale: 0.8, y: 30 }}
                       animate={{ 
                         opacity: 1, 
                         scale: isPivot || isPointer ? 1.05 : 1,
                         y: 0,
-                        backgroundColor: isHighlighted ? '#6366F1' : isPivot ? '#F59E0B' : '#CBD5E1',
-                        color: isHighlighted || isPivot ? '#FFFFFF' : '#0F172A',
-                        borderColor: isPointer ? '#0F172A' : 'transparent',
-                        borderWidth: isPointer ? 2 : 0,
-                        boxShadow: isHighlighted ? '0 10px 15px -3px rgba(99, 102, 241, 0.4)' : 'none'
                       }}
                       exit={{ opacity: 0, scale: 0.5 }}
                       transition={{ 
@@ -178,13 +168,18 @@ export default function App() {
                         layout: { duration: 0.4 }
                       }}
                       className={cn(
-                        "w-12 flex flex-col items-center justify-end gap-2 group relative",
+                        "w-14 flex flex-col items-center justify-end gap-2 group relative",
                         isHighlighted && "z-10"
                       )}
                     >
                       <motion.div 
-                        className="w-full flex items-center justify-center font-mono font-bold py-2 border border-[#0F172A]/5 shadow-sm rounded-t-lg"
-                        style={{ height: `${40 + (val / Math.max(...array)) * 100}px` }}
+                        className={cn(
+                          "w-full flex items-center justify-center font-mono font-bold py-2 rounded-t-xl transition-colors duration-300 border-t border-l border-r backdrop-blur-md shadow-2xl",
+                          isHighlighted ? "bg-gradient-to-t from-indigo-500 to-cyan-400 text-white border-cyan-300 shadow-[0_0_25px_rgba(6,182,212,0.6)]" : 
+                          isPivot ? "bg-gradient-to-t from-amber-600 to-orange-400 text-white border-amber-300 shadow-[0_0_20px_rgba(245,158,11,0.5)]" : 
+                          "bg-gradient-to-t from-slate-800 to-slate-700 text-slate-200 border-white/20 shadow-lg"
+                        )}
+                        style={{ height: `${50 + (val / Math.max(...array)) * 120}px` }}
                         animate={isHighlighted ? {
                           scale: [1, 1.05, 1],
                         } : {}}
@@ -195,13 +190,16 @@ export default function App() {
                       >
                         {val}
                       </motion.div>
-                      <span className="text-[9px] font-mono opacity-40 group-hover:opacity-100 transition-opacity">idx:{idx}</span>
+                      <span className="text-[10px] font-mono text-slate-500 group-hover:text-cyan-400 transition-colors">idx:{idx}</span>
                       
                       {isPointer && (
                         <motion.div 
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          className="absolute -top-8 text-[9px] font-mono font-bold bg-[#0F172A] text-white px-1.5 py-0.5 uppercase whitespace-nowrap z-10 rounded shadow-lg"
+                          initial={{ scale: 0, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          className={cn(
+                            "absolute -top-10 text-[10px] font-mono font-bold px-2 py-1 uppercase whitespace-nowrap z-10 rounded-md shadow-xl border backdrop-blur-md",
+                            isPivot ? "bg-amber-500/20 text-amber-300 border-amber-500/50" : "bg-cyan-500/20 text-cyan-300 border-cyan-500/50"
+                          )}
                         >
                           {idx === currentStep?.leftPointer && 'LOW'}
                           {idx === currentStep?.rightPointer && 'HIGH'}
@@ -213,8 +211,11 @@ export default function App() {
                       {isPointer && (
                         <motion.div 
                           initial={{ height: 0 }}
-                          animate={{ height: 'calc(100% + 12px)' }}
-                          className="absolute bottom-0 w-[2px] bg-[#0F172A] opacity-10 -z-10"
+                          animate={{ height: 'calc(100% + 16px)' }}
+                          className={cn(
+                            "absolute bottom-0 w-[2px] opacity-40 -z-10",
+                            isPivot ? "bg-amber-500" : "bg-cyan-500"
+                          )}
                         />
                       )}
                     </motion.div>
@@ -225,19 +226,23 @@ export default function App() {
           </section>
 
           {/* RECURSION TREE VIEW */}
-          <section className="flex-1 min-h-[400px]">
-             <div className="flex items-center justify-between mb-6">
-                <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase opacity-60">
-                  <GitFork size={14} className="text-[#6366F1]" />
+          <section className="flex-1 min-h-[450px]">
+             <div className="flex items-center justify-between mb-8">
+                <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
+                  <GitFork size={16} className="text-indigo-400" />
                   Call Stack Tree
                 </h2>
-                <div className="flex gap-4">
-                  <div className="text-[10px] font-mono opacity-40">DEPTH: {currentStep?.depth || 0}</div>
-                  <div className="text-[10px] font-mono opacity-40">SIZE: {currentStep?.subproblemSize || 0}</div>
+                <div className="flex gap-4 bg-white/5 border border-white/10 rounded-md px-4 py-1.5 shadow-inner">
+                  <div className="text-[10px] font-mono font-bold text-slate-400">DEPTH: <span className="text-white">{currentStep?.depth || 0}</span></div>
+                  <div className="w-[1px] bg-white/20"></div>
+                  <div className="text-[10px] font-mono font-bold text-slate-400">SIZE: <span className="text-white">{currentStep?.subproblemSize || 0}</span></div>
                 </div>
               </div>
               
-              <div className="w-full h-full border border-[#0F172A]/10 bg-white/20 rounded-2xl relative overflow-hidden flex items-center justify-center p-4 shadow-inner">
+              <div className="w-full h-full border border-white/10 bg-black/20 backdrop-blur-3xl rounded-3xl relative overflow-hidden flex items-center justify-center p-6 shadow-2xl ring-1 ring-white/5">
+                {/* Subtle background grid */}
+                <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+                
                 {currentStep && (
                   <TreeView data={currentStep.tree} />
                 )}
@@ -245,18 +250,18 @@ export default function App() {
           </section>
 
           {/* CONTROLS OVERLAY (FLOATING AT BOTTOM) */}
-          <div className="sticky bottom-0 self-center bg-white border border-[#0F172A]/10 text-[#0F172A] px-8 py-4 flex items-center gap-8 shadow-2xl rounded-2xl z-30 mb-4 ring-1 ring-black/5">
-            <div className="flex items-center gap-2">
+          <div className="sticky bottom-0 self-center bg-[#0f111a]/80 backdrop-blur-2xl border border-white/10 text-white px-8 py-5 flex items-center gap-8 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] rounded-3xl z-30 mb-6 ring-1 ring-white/5">
+            <div className="flex items-center gap-3">
               <button 
                 onClick={handleReset}
-                className="p-2 hover:bg-[#F1F5F9] rounded-xl transition-colors disabled:opacity-20"
+                className="p-3 bg-white/5 hover:bg-white/10 border border-transparent hover:border-white/10 rounded-xl transition-all disabled:opacity-20"
                 disabled={currentStepIdx === 0}
               >
                 <RefreshCcw size={18} />
               </button>
               <button 
                 onClick={() => setCurrentStepIdx(prev => Math.max(0, prev - 1))}
-                className="p-2 hover:bg-[#F1F5F9] rounded-xl transition-colors disabled:opacity-20"
+                className="p-3 bg-white/5 hover:bg-white/10 border border-transparent hover:border-white/10 rounded-xl transition-all disabled:opacity-20"
                 disabled={currentStepIdx === 0}
               >
                 <SkipBack size={18} />
@@ -264,32 +269,34 @@ export default function App() {
               
               <button 
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="w-12 h-12 flex items-center justify-center bg-[#6366F1] text-white hover:scale-105 transition-transform rounded-xl shadow-lg shadow-indigo-500/30"
+                className="w-14 h-14 flex items-center justify-center bg-gradient-to-br from-indigo-500 to-cyan-400 text-white hover:scale-110 active:scale-95 transition-all rounded-2xl shadow-[0_0_25px_rgba(6,182,212,0.4)] hover:shadow-[0_0_35px_rgba(6,182,212,0.6)] border border-cyan-300"
               >
                 {isPlaying ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" className="ml-1" />}
               </button>
 
               <button 
                 onClick={() => setCurrentStepIdx(prev => Math.min(steps.length - 1, prev + 1))}
-                className="p-2 hover:bg-[#F1F5F9] rounded-xl transition-colors disabled:opacity-20"
+                className="p-3 bg-white/5 hover:bg-white/10 border border-transparent hover:border-white/10 rounded-xl transition-all disabled:opacity-20"
                 disabled={currentStepIdx === steps.length - 1}
               >
                 <SkipForward size={18} />
               </button>
             </div>
 
-            <div className="h-8 w-[1px] bg-[#0F172A]/10" />
+            <div className="h-10 w-[1px] bg-white/10" />
 
-            <div className="flex flex-col gap-1">
-              <label className="text-[9px] font-mono uppercase opacity-50 font-bold">Speed</label>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[10px] font-mono uppercase text-slate-400 font-bold tracking-widest">Speed</label>
               <div className="flex gap-1">
                 {(Object.keys(SPEEDS) as Array<keyof typeof SPEEDS>).map(s => (
                   <button
                     key={s}
                     onClick={() => setSpeed(s)}
                     className={cn(
-                      "px-2 py-0.5 text-[9px] font-mono border border-[#0F172A]/10 hover:border-[#6366F1] transition-colors rounded-md",
-                      speed === s && "bg-[#6366F1] text-white border-[#6366F1]"
+                      "px-3 py-1 text-[10px] font-bold font-mono border transition-all rounded-lg",
+                      speed === s 
+                        ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/50 shadow-[0_0_10px_rgba(6,182,212,0.2)]" 
+                        : "bg-white/5 border-white/10 hover:border-white/30 text-slate-400 hover:text-white"
                     )}
                   >
                     {s.toUpperCase()}
@@ -298,87 +305,87 @@ export default function App() {
               </div>
             </div>
 
-            <div className="h-8 w-[1px] bg-[#0F172A]/10" />
+            <div className="h-10 w-[1px] bg-white/10" />
 
-            <div className="flex flex-col gap-0.5 min-w-[120px]">
-              <div className="flex justify-between text-[10px] font-mono font-bold">
+            <div className="flex flex-col gap-2 min-w-[150px]">
+              <div className="flex justify-between text-[10px] font-mono font-bold tracking-widest text-slate-400">
                 <span>PROGRESS</span>
-                <span>{Math.round(((currentStepIdx + 1) / steps.length) * 100)}%</span>
+                <span className="text-cyan-400">{Math.round(((currentStepIdx + 1) / (steps.length || 1)) * 100)}%</span>
               </div>
-              <div className="w-full h-1.5 bg-[#F1F5F9] rounded-full overflow-hidden">
+              <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden shadow-inner border border-white/5">
                 <motion.div 
-                   className="h-full bg-[#6366F1] rounded-full" 
+                   className="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full" 
                    initial={{ width: 0 }}
-                   animate={{ width: `${((currentStepIdx + 1) / steps.length) * 100}%` }}
+                   animate={{ width: `${((currentStepIdx + 1) / (steps.length || 1)) * 100}%` }}
                 />
               </div>
-              <div className="text-[9px] font-mono opacity-40 text-right">
-                {currentStepIdx + 1} / {steps.length}
+              <div className="text-[9px] font-mono text-slate-500 text-right font-bold">
+                STEP {currentStepIdx + 1} / {steps.length || 1}
               </div>
             </div>
           </div>
         </div>
 
         {/* SIDEBAR - ANALYSIS/INFO */}
-        <aside className="bg-[#F1F5F9]/50 backdrop-blur-xl border-l border-[#0F172A]/10 overflow-y-auto">
+        <aside className="bg-black/20 backdrop-blur-2xl border-l border-white/10 overflow-y-auto">
           {/* STEP INFO */}
-          <div className="p-6 border-b border-[#0F172A]/5">
-            <h3 className="flex items-center gap-2 text-[10px] font-mono font-bold uppercase mb-4 text-[#0F172A]/60">
-              <Info size={14} className="text-[#6366F1]" />
+          <div className="p-8 border-b border-white/10">
+            <h3 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider mb-6 text-slate-400">
+              <Info size={16} className="text-cyan-400" />
               Analysis
             </h3>
-            <div className="p-5 bg-white border border-[#0F172A]/5 rounded-2xl text-[#0F172A] font-mono text-sm min-h-[140px] flex flex-col justify-between overflow-hidden shadow-sm">
+            <div className="p-6 bg-white/5 border border-white/10 rounded-2xl text-slate-200 font-mono text-sm min-h-[160px] flex flex-col justify-between overflow-hidden shadow-xl ring-1 ring-white/5 backdrop-blur-md">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentStepIdx}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.2 }}
+                  exit={{ opacity: 0, y: -15 }}
+                  transition={{ duration: 0.3 }}
                 >
-                  <div className="flex items-center gap-1 mb-3">
+                  <div className="flex items-center gap-2 mb-4">
                     <span className={cn(
-                      "px-2 py-0.5 text-[9px] font-bold uppercase rounded-md shadow-sm",
-                      currentStep?.phase === 'divide' ? "bg-blue-100 text-blue-700" :
-                      currentStep?.phase === 'conquer' ? "bg-green-100 text-green-700" :
-                      currentStep?.phase === 'combine' ? "bg-orange-100 text-orange-700" :
-                      "bg-slate-100 text-slate-700"
+                      "px-3 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md border",
+                      currentStep?.phase === 'divide' ? "bg-indigo-500/20 text-indigo-300 border-indigo-500/30" :
+                      currentStep?.phase === 'conquer' ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/30" :
+                      currentStep?.phase === 'combine' ? "bg-orange-500/20 text-orange-300 border-orange-500/30" :
+                      "bg-slate-500/20 text-slate-300 border-slate-500/30"
                     )}>
                       {currentStep?.phase}
                     </span>
-                    <span className="text-[10px] opacity-40 ml-auto font-bold uppercase">[{currentStep?.description}]</span>
+                    <span className="text-[10px] text-cyan-500/70 ml-auto font-bold uppercase tracking-widest">[{currentStep?.description}]</span>
                   </div>
-                  <p className="leading-relaxed text-xs opacity-80">{currentStep?.message}</p>
+                  <p className="leading-relaxed text-[13px] text-slate-300 font-medium">{currentStep?.message}</p>
                 </motion.div>
               </AnimatePresence>
-              <ChevronRight className="self-end opacity-20" size={16} />
+              <ChevronRight className="self-end text-white/20 mt-4" size={18} />
             </div>
           </div>
 
           {/* COMPLEXITY METER */}
-          <div className="p-6 border-b border-[#0F172A]/5 space-y-6">
+          <div className="p-8 border-b border-white/10 space-y-6">
             <div>
-              <h3 className="flex items-center gap-2 text-[10px] font-mono font-bold uppercase mb-4 text-[#0F172A]/60">
-                <Zap size={14} className="text-[#F59E0B]" />
-                Complexity metrics
+              <h3 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider mb-6 text-slate-400">
+                <Zap size={16} className="text-amber-400" />
+                Complexity Metrics
               </h3>
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-3 bg-white/40 rounded-xl border border-white/60">
-                  <span className="text-[11px] font-mono opacity-50 uppercase font-bold">Ops count</span>
-                  <span className="text-lg font-mono font-black text-[#6366F1]">{currentStep?.operations || 0}</span>
+                <div className="flex items-center justify-between p-4 bg-gradient-to-r from-white/5 to-transparent rounded-xl border border-white/10 shadow-inner">
+                  <span className="text-xs font-mono text-slate-400 uppercase font-bold tracking-widest">Ops count</span>
+                  <span className="text-2xl font-sans font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">{currentStep?.operations || 0}</span>
                 </div>
-                <div className="px-1 space-y-3">
+                <div className="px-2 space-y-4 pt-2">
                   <div className="flex items-center justify-between group">
-                    <span className="text-[10px] font-mono opacity-50 uppercase font-bold">Time</span>
-                    <span className="text-[11px] font-mono font-black group-hover:text-[#6366F1] transition-colors">
+                    <span className="text-[11px] font-mono text-slate-500 uppercase font-bold tracking-widest">Time</span>
+                    <span className="text-[13px] font-mono font-black text-slate-300 group-hover:text-cyan-400 transition-colors">
                       {algorithm === 'merge-sort' ? 'O(n log n)' : 
                        algorithm === 'quick-sort' ? 'O(n log n)' : 
                        'O(log n)'}
                     </span>
                   </div>
                   <div className="flex items-center justify-between group">
-                    <span className="text-[10px] font-mono opacity-50 uppercase font-bold">Space</span>
-                    <span className="text-[11px] font-mono font-black group-hover:text-[#F59E0B] transition-colors">
+                    <span className="text-[11px] font-mono text-slate-500 uppercase font-bold tracking-widest">Space</span>
+                    <span className="text-[13px] font-mono font-black text-slate-300 group-hover:text-amber-400 transition-colors">
                       {algorithm === 'merge-sort' ? 'O(n)' : 
                        algorithm === 'quick-sort' ? 'O(log n)' : 
                        'O(1)'}
@@ -390,43 +397,43 @@ export default function App() {
           </div>
 
           {/* CODE SNIPPET */}
-          <div className="p-6">
-            <h3 className="flex items-center gap-2 text-[10px] font-mono font-bold uppercase mb-4 text-[#0F172A]/60">
-              <Code2 size={14} className="text-slate-400" />
+          <div className="p-8">
+            <h3 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider mb-6 text-slate-400">
+              <Code2 size={16} className="text-indigo-400" />
               Logic Pattern
             </h3>
-            <div className="bg-[#0F172A] p-4 rounded-2xl shadow-xl">
-              <pre className="text-[9px] font-mono leading-relaxed overflow-x-auto whitespace-pre text-indigo-300/80">
+            <div className="bg-[#09090b] p-5 rounded-2xl shadow-2xl border border-white/10 ring-1 ring-white/5">
+              <pre className="text-[11px] font-mono leading-relaxed overflow-x-auto whitespace-pre text-slate-300">
 {algorithm === 'merge-sort' ? 
-`<span className="text-indigo-400">void</span> mergeSort(int arr[], int l, int r) {
-  <span className="text-amber-400">if</span> (l < r) {
-    <span className="text-indigo-400">int</span> m = l + (r - l) / 2;
-    <span className="text-slate-400">// Divide</span>
+`<span className="text-indigo-400 font-bold">void</span> <span className="text-cyan-300">mergeSort</span>(int arr[], int l, int r) {
+  <span className="text-pink-400 font-bold">if</span> (l < r) {
+    <span className="text-indigo-400 font-bold">int</span> m = l + (r - l) / 2;
+    <span className="text-slate-500 italic">// Divide</span>
     mergeSort(arr, l, m);
     mergeSort(arr, m + 1, r);
-    <span className="text-slate-400">// Combine</span>
+    <span className="text-slate-500 italic">// Combine</span>
     merge(arr, l, m, r);
   }
 }` : algorithm === 'quick-sort' ?
-`<span className="text-indigo-400">void</span> quickSort(int arr[], int low, int high) {
-  <span className="text-amber-400">if</span> (low < high) {
-    <span className="text-slate-400">// Divide (Partition)</span>
-    <span className="text-indigo-400">int</span> pi = partition(arr, low, high);
-    <span className="text-slate-400">// Conquer</span>
+`<span className="text-indigo-400 font-bold">void</span> <span className="text-cyan-300">quickSort</span>(int arr[], int low, int high) {
+  <span className="text-pink-400 font-bold">if</span> (low < high) {
+    <span className="text-slate-500 italic">// Divide (Partition)</span>
+    <span className="text-indigo-400 font-bold">int</span> pi = partition(arr, low, high);
+    <span className="text-slate-500 italic">// Conquer</span>
     quickSort(arr, low, pi - 1);
     quickSort(arr, pi + 1, high);
   }
 }` : 
-`<span className="text-indigo-400">int</span> binarySearch(int arr[], int l, int r, int x) {
-  <span className="text-amber-400">if</span> (r >= l) {
-    <span className="text-indigo-400">int</span> mid = l + (r - l) / 2;
-    <span className="text-slate-400">// Divide & Conquer</span>
-    <span className="text-amber-400">if</span> (arr[mid] == x) <span className="text-amber-400">return</span> mid;
-    <span className="text-amber-400">if</span> (arr[mid] > x) 
-      <span className="text-amber-400">return</span> binarySearch(arr, l, mid - 1, x);
-    <span className="text-amber-400">return</span> binarySearch(arr, mid + 1, r, x);
+`<span className="text-indigo-400 font-bold">int</span> <span className="text-cyan-300">binarySearch</span>(int arr[], int l, int r, int x) {
+  <span className="text-pink-400 font-bold">if</span> (r >= l) {
+    <span className="text-indigo-400 font-bold">int</span> mid = l + (r - l) / 2;
+    <span className="text-slate-500 italic">// Divide & Conquer</span>
+    <span className="text-pink-400 font-bold">if</span> (arr[mid] == x) <span className="text-pink-400 font-bold">return</span> mid;
+    <span className="text-pink-400 font-bold">if</span> (arr[mid] > x) 
+      <span className="text-pink-400 font-bold">return</span> binarySearch(arr, l, mid - 1, x);
+    <span className="text-pink-400 font-bold">return</span> binarySearch(arr, mid + 1, r, x);
   }
-  <span className="text-amber-400">return</span> -1;
+  <span className="text-pink-400 font-bold">return</span> -1;
 }`}
               </pre>
             </div>
@@ -443,41 +450,45 @@ export default function App() {
                animate={{ opacity: 1 }}
                exit={{ opacity: 0 }}
                onClick={() => setShowConfig(false)}
-               className="fixed inset-0 bg-[#0F172A]/40 z-40 backdrop-blur-sm"
+               className="fixed inset-0 bg-[#020617]/60 z-40 backdrop-blur-md"
             />
             <motion.div 
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              className="fixed top-0 right-0 w-full max-w-sm h-full bg-[#F8FAFC] z-50 border-l border-[#0F172A]/10 shadow-2xl p-8"
+              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+              className="fixed top-0 right-0 w-full max-w-md h-full bg-[#0a0a0f]/95 backdrop-blur-3xl z-50 border-l border-white/10 shadow-2xl p-10 flex flex-col"
             >
               <div className="flex justify-between items-center mb-12">
                 <div>
-                  <h2 className="text-2xl font-black tracking-tight uppercase">Settings</h2>
-                  <p className="text-[10px] font-mono opacity-50 uppercase">Configure visualization parameters</p>
+                  <h2 className="text-3xl font-black tracking-tight uppercase text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">Settings</h2>
+                  <p className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest mt-1 font-bold">Configure Visualization Parameters</p>
                 </div>
-                <button onClick={() => setShowConfig(false)} className="p-2 hover:bg-[#F1F5F9] rounded-xl transition-colors">
-                   <ChevronRight size={24} />
+                <button onClick={() => setShowConfig(false)} className="p-3 bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/20 rounded-xl transition-all">
+                   <ChevronRight size={20} className="text-white" />
                 </button>
               </div>
 
-              <div className="space-y-10">
+              <div className="space-y-10 flex-1 overflow-y-auto pr-4">
                 <div className="space-y-4">
-                  <label className="text-[10px] font-mono font-black uppercase opacity-40">Input Dataset</label>
+                  <label className="text-[11px] font-mono font-black uppercase text-slate-400 tracking-widest flex items-center gap-2">
+                    <Activity size={14} className="text-indigo-400"/>
+                    Input Dataset
+                  </label>
                   <textarea 
                     value={array.join(', ')}
                     onChange={(e) => {
                       const vals = e.target.value.split(',').map(v => parseInt(v.trim())).filter(v => !isNaN(v));
                       setArray(vals);
                     }}
-                    className="w-full bg-white border border-[#0F172A]/10 p-5 font-mono text-xs focus:outline-none focus:ring-4 focus:ring-[#6366F1]/10 rounded-2xl shadow-sm transition-all"
+                    className="w-full bg-black/40 border border-white/10 p-5 font-mono text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 rounded-2xl shadow-inner transition-all resize-none"
                     placeholder="Enter numbers separated by commas"
                     rows={4}
                   />
-                  <div className="flex gap-2">
+                  <div className="flex gap-3">
                     <button 
                       onClick={() => setArray(Array.from({ length: 8 }, () => Math.floor(Math.random() * 100)))}
-                      className="px-4 py-2 bg-[#F1F5F9] text-[#0F172A] text-[10px] font-black uppercase tracking-wider rounded-lg border border-[#0F172A]/5 hover:bg-white transition-all shadow-sm"
+                      className="px-5 py-2.5 bg-white/5 text-slate-200 text-[10px] font-black uppercase tracking-wider rounded-xl border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all shadow-sm"
                     >
                       GENERATE RANDOM
                     </button>
@@ -486,34 +497,37 @@ export default function App() {
 
                 {algorithm === 'binary-search' && (
                   <div className="space-y-4">
-                    <label className="text-[10px] font-mono font-black uppercase opacity-40">Target Value</label>
+                    <label className="text-[11px] font-mono font-black uppercase text-slate-400 tracking-widest flex items-center gap-2">
+                      <ArrowDownToLine size={14} className="text-cyan-400" />
+                      Target Value
+                    </label>
                     <input 
                       type="number"
                       value={target}
                       onChange={(e) => setTarget(parseInt(e.target.value) || 0)}
-                      className="w-full bg-white border border-[#0F172A]/10 p-5 font-mono text-sm rounded-2xl"
+                      className="w-full bg-black/40 border border-white/10 p-5 font-mono text-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 rounded-2xl shadow-inner transition-all"
                     />
                   </div>
                 )}
 
-                <div className="p-6 rounded-2xl bg-indigo-50 border border-indigo-100 space-y-2">
-                  <div className="flex items-center gap-2 text-[#6366F1]">
-                    <Layers size={14} />
-                    <h4 className="text-[10px] font-mono font-black uppercase">Algorithmic Tip</h4>
+                <div className="p-6 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 space-y-3 backdrop-blur-md">
+                  <div className="flex items-center gap-2 text-indigo-400">
+                    <Layers size={16} />
+                    <h4 className="text-[11px] font-mono font-black uppercase tracking-widest">Algorithmic Tip</h4>
                   </div>
-                  <p className="text-xs text-indigo-900/60 leading-relaxed italic">
+                  <p className="text-[13px] text-indigo-200/70 leading-relaxed font-medium">
                     Divide and conquer algorithms excel at breaking O(n²) problems into O(n log n) by recursively partitioning data into smaller subproblems.
                   </p>
                 </div>
               </div>
 
-              <div className="absolute bottom-8 left-8 right-8">
+              <div className="pt-8 pb-4 mt-auto">
                  <button 
                   onClick={() => {
                     generateSteps();
                     setShowConfig(false);
                   }}
-                  className="w-full bg-[#6366F1] text-white py-5 rounded-2xl font-black tracking-widest text-sm hover:scale-[1.02] active:scale-100 transition-all shadow-xl shadow-indigo-500/30"
+                  className="w-full bg-gradient-to-r from-indigo-500 to-cyan-500 text-white py-4 rounded-2xl font-black tracking-widest text-sm hover:scale-[1.02] active:scale-95 transition-all shadow-[0_0_30px_rgba(6,182,212,0.3)] border border-cyan-400/50"
                 >
                   APPLY CHANGES
                 </button>
@@ -530,27 +544,9 @@ export default function App() {
 function TreeView({ data }: { data: TreeData[] }) {
   if (!data || data.length === 0) return null;
 
-  const nodeWidth = 60;
-  const nodeHeight = 40;
-  const levelHeight = 80;
-
-  // Simple recursive layout calculation
-  // Returns { id, x, y, children }
-  const getLayout = (node: TreeData, xIdx: number, level: number, offset: number): any => {
-    const x = xIdx * offset;
-    const y = level * levelHeight;
-    const children = node.children ? 
-      node.children.map((child, i) => getLayout(child, i === 0 ? xIdx - 1 : xIdx + 1, level + 1, offset / 2)) : 
-      [];
-    
-    return { ...node, x, y, children };
-  };
-
-  // For visualization, we'll use a simpler layout for now that fits the space
-  // In a real app we'd use D3's tree layout or a similar algorithm
   return (
-    <div className="w-full h-full flex flex-col items-center justify-start p-10 font-mono">
-       <ul className="flex flex-col gap-16 items-center">
+    <div className="w-full h-full flex flex-col items-center justify-start p-10 font-mono relative z-10">
+       <ul className="flex flex-col gap-20 items-center">
          {data.map(node => (
            <TreeNode key={node.id} node={node} />
          ))}
@@ -564,18 +560,22 @@ function TreeNode({ node }: { node: TreeData; key?: string }) {
     <li className="flex flex-col items-center">
       <motion.div
         layout
-        initial={{ scale: 0 }}
+        initial={{ scale: 0, opacity: 0 }}
         animate={{ 
           scale: 1,
-          backgroundColor: node.status === 'active' ? '#6366F1' : '#E2E8F0',
-          color: node.status === 'active' ? '#FFFFFF' : '#0F172A',
-          borderColor: node.status === 'active' ? '#6366F1' : '#0F172A',
+          opacity: 1,
+          backgroundColor: node.status === 'active' ? '#4f46e5' : 'rgba(255, 255, 255, 0.05)',
+          color: node.status === 'active' ? '#FFFFFF' : '#cbd5e1',
+          borderColor: node.status === 'active' ? '#818cf8' : 'rgba(255, 255, 255, 0.1)',
           borderWidth: 1
         }}
-        className="w-24 p-2 text-center shadow-lg relative z-10 rounded-xl"
+        className={cn(
+          "min-w-[100px] p-3 text-center relative z-20 rounded-2xl shadow-xl backdrop-blur-md transition-all duration-300",
+          node.status === 'active' ? "shadow-[0_0_20px_rgba(99,102,241,0.5)]" : ""
+        )}
       >
-        <span className="text-[9px] block opacity-50 font-bold uppercase">{node.label}</span>
-        <div className="text-[9px] font-black overflow-hidden text-ellipsis whitespace-nowrap">
+        <span className="text-[10px] block text-cyan-200/70 font-bold uppercase tracking-widest mb-1">{node.label}</span>
+        <div className="text-xs font-black overflow-hidden text-ellipsis whitespace-nowrap text-white">
           {Array.isArray(node.value) ? `[${node.value.join(',')}]` : node.value}
         </div>
         
@@ -583,20 +583,20 @@ function TreeNode({ node }: { node: TreeData; key?: string }) {
         {node.children && node.children.length > 0 && (
           <motion.div 
             initial={{ height: 0 }}
-            animate={{ height: 64 }}
-            className="absolute top-full left-1/2 w-[1px] bg-[#0F172A]/10 -translate-x-1/2" 
+            animate={{ height: 80 }}
+            className="absolute top-full left-1/2 w-[2px] bg-gradient-to-b from-indigo-500/50 to-transparent -translate-x-1/2 -z-10" 
           />
         )}
       </motion.div>
       
       {node.children && node.children.length > 0 && (
-        <ul className="flex gap-4 mt-16 relative">
+        <ul className="flex gap-8 mt-20 relative">
           {/* Horizontal connecting line */}
           {node.children.length > 1 && (
             <motion.div 
               initial={{ width: 0, left: '50%', right: '50%' }}
               animate={{ width: '50%', left: '25%', right: '25%' }}
-              className="absolute top-0 h-[1px] bg-[#0F172A]/10" 
+              className="absolute top-0 h-[2px] bg-white/10" 
             />
           )}
           {node.children.map(child => (
@@ -607,4 +607,3 @@ function TreeNode({ node }: { node: TreeData; key?: string }) {
     </li>
   );
 }
-
