@@ -1,0 +1,8 @@
+[
+  { "name": "Smartphone Pro", "price": 1099 },
+  { "name": "Tablet Air", "price": 599 },
+  { "name": "Bluetooth Speaker", "price": 129 },
+  { "name": "External SSD", "price": 189 },
+  { "name": "Gaming Console", "price": 499 },
+  { "name": "VR Headset", "price": 399 }
+]

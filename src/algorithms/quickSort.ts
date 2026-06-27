@@ -3,11 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { VizStep, TreeData } from '../types';
+import { VizStep, TreeData, SortableItem } from '../types';
 
-export function getQuickSortSteps(initialArray: number[]): VizStep[] {
+export function getQuickSortSteps(initialArray: SortableItem[]): VizStep[] {
   const steps: VizStep[] = [];
-  const array = [...initialArray];
+  const array: SortableItem[] = [...initialArray];
   let operations = 0;
 
   const tree: TreeData[] = [
@@ -21,7 +21,7 @@ export function getQuickSortSteps(initialArray: number[]): VizStep[] {
   ];
 
   function addStep(
-    currentArray: number[],
+    currentArray: SortableItem[],
     highlights: number[],
     description: string,
     message: string,

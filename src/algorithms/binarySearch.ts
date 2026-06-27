@@ -3,11 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { VizStep, TreeData } from '../types';
+import { VizStep, TreeData, SortableItem } from '../types';
 
-export function getBinarySearchSteps(sortedArray: number[], target: number): VizStep[] {
+export function getBinarySearchSteps(sortedArray: SortableItem[], target: SortableItem): VizStep[] {
   const steps: VizStep[] = [];
-  const array = [...sortedArray];
+  const array: SortableItem[] = [...sortedArray];
   let operations = 0;
 
   const tree: TreeData[] = [

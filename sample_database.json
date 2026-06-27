@@ -1,0 +1,12 @@
+[
+  { "name": "Oliver (Marketing)", "value": 2045 },
+  { "name": "Sophia (Legal)", "value": 2103 },
+  { "name": "Liam (IT Support)", "value": 2156 },
+  { "name": "Emma (Finance)", "value": 2289 },
+  { "name": "Noah (Operations)", "value": 2311 },
+  { "name": "Ava (Customer Success)", "value": 2405 },
+  { "name": "William (Security)", "value": 2510 },
+  { "name": "Isabella (R&D)", "value": 2678 },
+  { "name": "James (Data Science)", "value": 2744 },
+  { "name": "Mia (Logistics)", "value": 2890 }
+]

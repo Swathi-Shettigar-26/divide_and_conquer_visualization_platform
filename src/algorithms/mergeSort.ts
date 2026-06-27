@@ -3,11 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { VizStep, TreeData } from '../types';
+import { VizStep, TreeData, SortableItem } from '../types';
 
-export function getMergeSortSteps(initialArray: number[]): VizStep[] {
+export function getMergeSortSteps(initialArray: SortableItem[]): VizStep[] {
   const steps: VizStep[] = [];
-  const array = [...initialArray];
+  const array: SortableItem[] = [...initialArray];
   let operations = 0;
 
   const tree: TreeData[] = [
@@ -21,7 +21,7 @@ export function getMergeSortSteps(initialArray: number[]): VizStep[] {
   ];
 
   function addStep(
-    currentArray: number[],
+    currentArray: SortableItem[],
     highlights: number[],
     description: string,
     message: string,
@@ -42,7 +42,7 @@ export function getMergeSortSteps(initialArray: number[]): VizStep[] {
     });
   }
 
-  function mergeSort(arr: number[], start: number, depth: number, parentId: string): number[] {
+  function mergeSort(arr: SortableItem[], start: number, depth: number, parentId: string): SortableItem[] {
     const n = arr.length;
     const subproblemSize = n;
 
@@ -101,8 +101,8 @@ export function getMergeSortSteps(initialArray: number[]): VizStep[] {
     return arr;
   }
 
-  function merge(left: number[], right: number[], start: number, depth: number, nodeId: string): number[] {
-    const merged: number[] = [];
+  function merge(left: SortableItem[], right: SortableItem[], start: number, depth: number, nodeId: string): SortableItem[] {
+    const merged: SortableItem[] = [];
     let l = 0;
     let r = 0;
     const initialSubSize = left.length + right.length;
@@ -119,6 +119,9 @@ export function getMergeSortSteps(initialArray: number[]): VizStep[] {
 
     while (l < left.length && r < right.length) {
       operations++;
+      // Handle both numbers and strings appropriately, or simple < operator for both.
+      // TypeScript warns about left[l] <= right[r] if type is string | number without a cast
+      // but we can just use the standard < / <= operator which works in JS
       if (left[l] <= right[r]) {
         merged.push(left[l]);
         l++;
@@ -179,8 +182,8 @@ export function getMergeSortSteps(initialArray: number[]): VizStep[] {
     return undefined;
   }
 
-  function updateArrayAt(target: number[], start: number, sub: number[]): number[] {
-    const newArr = [...target];
+  function updateArrayAt(target: SortableItem[], start: number, sub: SortableItem[]): SortableItem[] {
+    const newArr: SortableItem[] = [...target];
     for (let i = 0; i < sub.length; i++) {
       newArr[start + i] = sub[i];
     }
