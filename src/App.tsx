@@ -254,7 +254,7 @@ export default function App() {
           </div>
         </div>
 
-        <nav className="flex items-center gap-2 bg-white/5 p-1.5 border border-white/10 rounded-2xl backdrop-blur-md shadow-inner">
+        <nav className="flex flex-wrap justify-center items-center gap-2 bg-white/5 p-1.5 border border-white/10 rounded-2xl backdrop-blur-md shadow-inner">
           {(['merge-sort', 'quick-sort', 'bubble-sort', 'binary-search'] as AlgorithmType[]).map((type) => (
             <button
               key={type}
@@ -271,7 +271,7 @@ export default function App() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap justify-center items-center gap-4">
           <button 
             onClick={() => {
               setIsAudioEnabled(!isAudioEnabled);
@@ -308,11 +308,11 @@ export default function App() {
       </AnimatePresence>
 
       <main className={cn(
-        "grid overflow-hidden transition-all duration-300",
-        isPresentationMode ? "grid-cols-1 h-screen" : "grid-cols-1 lg:grid-cols-[1fr_360px] h-[calc(100vh-88px)]"
+        "grid transition-all duration-300 w-full",
+        isPresentationMode ? "grid-cols-1 h-screen overflow-hidden" : "grid-cols-1 lg:grid-cols-[1fr_360px] min-h-[calc(100vh-88px)] lg:h-[calc(100vh-88px)] lg:overflow-hidden"
       )}>
         {/* VIEWPORT */}
-        <div className="relative overflow-hidden border-r border-white/10 p-6 lg:p-8 flex flex-col bg-transparent">
+        <div className="relative border-r border-white/10 p-4 lg:p-8 flex flex-col bg-transparent overflow-hidden lg:overflow-y-auto">
           <div className="flex-1 overflow-y-auto flex flex-col xl:flex-row gap-8 pb-6 pr-2">
             {/* ARRAY VIEW */}
             <section className="flex-1 flex flex-col min-w-0">
@@ -478,8 +478,8 @@ export default function App() {
           </div>
 
           {/* CONTROLS OVERLAY (FLOATING AT BOTTOM) */}
-          <div className="shrink-0 w-full bg-[#0f111a]/80 backdrop-blur-2xl border border-white/10 text-white px-8 py-5 flex items-center gap-8 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] rounded-3xl z-30 mt-4 ring-1 ring-white/5 overflow-x-auto">
-            <div className="flex items-center gap-3">
+          <div className="shrink-0 w-full bg-[#0f111a]/80 backdrop-blur-2xl border border-white/10 text-white px-4 lg:px-8 py-4 lg:py-5 flex flex-wrap lg:flex-nowrap items-center justify-center gap-4 lg:gap-8 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] rounded-3xl z-30 mt-4 ring-1 ring-white/5">
+            <div className="flex items-center justify-center gap-3 w-full lg:w-auto">
               <button 
                 onClick={handleReset}
                 className="p-3 bg-white/5 hover:bg-white/10 border border-transparent hover:border-white/10 rounded-xl transition-all disabled:opacity-20"
@@ -511,9 +511,9 @@ export default function App() {
               </button>
             </div>
 
-            <div className="h-10 w-[1px] bg-white/10" />
+            <div className="hidden lg:block h-10 w-[1px] bg-white/10" />
 
-            <div className="flex flex-col gap-1.5 w-32">
+            <div className="flex flex-col gap-1.5 w-full lg:w-32">
               <label className="text-[10px] font-mono uppercase text-slate-400 font-bold tracking-widest flex justify-between">
                 <span>Speed</span>
                 <span className="text-fuchsia-400">{speed}x</span>
@@ -529,9 +529,9 @@ export default function App() {
               />
             </div>
 
-            <div className="h-10 w-[1px] bg-white/10" />
+            <div className="hidden lg:block h-10 w-[1px] bg-white/10" />
 
-            <div className="flex flex-col gap-2 min-w-[200px] flex-1">
+            <div className="flex flex-col gap-2 min-w-[200px] w-full lg:w-auto lg:flex-1">
               <div className="flex justify-between text-[10px] font-mono font-bold tracking-widest text-slate-400">
                 <span>TIMELINE</span>
                 <span className="text-orange-400">{Math.round(((currentStepIdx + 1) / (steps.length || 1)) * 100)}%</span>
@@ -566,7 +566,7 @@ export default function App() {
 
             {isPresentationMode && (
               <>
-                <div className="h-10 w-[1px] bg-white/10" />
+                <div className="hidden lg:block h-10 w-[1px] bg-white/10" />
                 <button 
                   onClick={() => setIsPresentationMode(false)}
                   title="Exit presentation mode"
